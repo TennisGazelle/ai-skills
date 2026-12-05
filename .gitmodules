@@ -1,3 +1,7 @@
 [submodule "lib/ponytail"]
 	path = lib/ponytail
 	url = https://github.com/DietrichGebert/ponytail.git
+
+[submodule "lib/circle"]
+	path = lib/circle
+	url = https://github.com/circlefin/skills.git

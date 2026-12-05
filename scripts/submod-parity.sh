@@ -162,12 +162,20 @@ done
 if [[ "$NO_VENDOR" -eq 0 ]]; then
   echo "### Re-vendor"
   if [[ "$DRY_RUN" -eq 1 ]]; then
-    echo "- skipped (dry-run): would copy \`lib/ponytail/skills/*\` → \`skills/\` and adapt"
-  elif [[ -d lib/ponytail/skills ]]; then
-    vendor_ponytail
-    echo "- refreshed ponytail skills + platform-native reference + adaptations"
+    echo "- skipped (dry-run): would refresh vendored ponytail and Circle skills"
   else
-    echo "- skipped: \`lib/ponytail/skills\` missing"
+    if [[ -d lib/ponytail/skills ]]; then
+      vendor_ponytail
+      echo "- refreshed ponytail skills + platform-native reference + adaptations"
+    else
+      echo "- skipped: `lib/ponytail/skills` missing"
+    fi
+    if [[ -d lib/circle/.git || -f lib/circle/.git ]]; then
+      python3 ./scripts/vendor-circle-skills.py
+      echo "- refreshed Circle's documented developer skills"
+    else
+      echo "- skipped: `lib/circle` not initialized"
+    fi
   fi
   echo
 fi
